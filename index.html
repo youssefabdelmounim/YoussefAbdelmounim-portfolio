@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Youssef Abdelmounim — AI & Data Science Engineer</title>
+<title>Youssef Abdelmounim — AI & Data Engineer</title>
+<meta name="description" content="Youssef Abdelmounim — AI & Data Engineer. Deep Learning, Big Data (Cloudera, Spark ML), recommender systems, React & FastAPI.">
+<meta property="og:title" content="Youssef Abdelmounim — AI & Data Engineer">
+<meta property="og:description" content="Deep Learning, Big Data (Cloudera · Spark ML), recommender systems, React & FastAPI.">
+<meta property="og:image" content="assets/banner.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -161,6 +165,78 @@
   .project-new-badge { display: inline-block; font-family: 'DM Mono', monospace; font-size: 0.58rem; color: #fff; background: var(--accent); padding: 2px 8px; border-radius: 2px; letter-spacing: 0.1em; text-transform: uppercase; margin-left: 8px; vertical-align: middle; animation: pulse 2s ease-in-out infinite; }
   @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.7} }
 
+
+  /* ══ HERO PHOTO ══ */
+  .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 48px; align-items: center; }
+  .hero-grid .hero-name { font-size: clamp(2.4rem, 5.4vw, 5.6rem); }
+  .hero-photo { position: relative; opacity: 0; animation: fadeUp 0.9s ease forwards 0.6s; }
+  .hero-photo img { width: 100%; display: block; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(14,165,233,0.22); aspect-ratio: 4/5; object-fit: cover; object-position: 38% 20%; }
+  .hero-photo::before { content: ''; position: absolute; inset: 14px -14px -14px 14px; border: 1.5px solid rgba(14,165,233,0.45); border-radius: 14px; z-index: -1; }
+  .photo-chip { position: absolute; left: -18px; bottom: 28px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); border-radius: 6px; padding: 10px 14px; font-family: 'DM Mono', monospace; font-size: 0.66rem; color: var(--accent2); letter-spacing: 0.08em; }
+
+  /* ══ FEATURED PROJECT ══ */
+  .project-card.featured { grid-column: 1 / -1; padding: 44px; border-color: rgba(14,165,233,0.4); background: linear-gradient(135deg, rgba(224,242,254,0.6) 0%, #fff 60%); }
+  .project-card.featured:hover { transform: none; }
+  .project-company { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--accent2); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px; }
+  .feat-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 8px; }
+  .sub-title { font-family: 'DM Mono', monospace; font-size: 0.66rem; color: var(--accent); letter-spacing: 0.18em; text-transform: uppercase; margin: 26px 0 12px; }
+  .project-bullets b { color: var(--accent2); font-weight: 600; }
+  .tech-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; }
+  .pill { font-family: 'DM Mono', monospace; font-size: 0.64rem; padding: 3px 9px; border-radius: 2px; border: 1px solid rgba(14,165,233,0.35); color: var(--accent2); background: rgba(14,165,233,0.06); }
+  .pill.big { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 26px 0 4px; }
+  .metric { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
+  .metric-num { font-size: 1.5rem; font-weight: 800; color: var(--accent); line-height: 1; }
+  .metric-label { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 6px; line-height: 1.4; }
+
+  /* architecture flow */
+  .arch { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin-top: 4px; }
+  .arch-node { flex: 1 1 110px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 12px 10px; text-align: center; box-shadow: var(--shadow); }
+  .arch-node b { display: block; font-size: 0.78rem; color: var(--text); margin-bottom: 4px; }
+  .arch-node span { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--muted); line-height: 1.4; display: block; }
+  .arch-node.hl { border-color: var(--accent); background: rgba(14,165,233,0.07); }
+  .arch-arrow { align-self: center; color: var(--accent); font-weight: 700; }
+
+  /* recommender demo */
+  .demo { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 22px; box-shadow: var(--shadow); }
+  .demo-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .demo label { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; display: block; margin-bottom: 5px; }
+  .demo select { width: 100%; padding: 9px 8px; font-family: 'DM Mono', monospace; font-size: 0.76rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); color: var(--text); }
+  .demo select:focus { outline: 2px solid rgba(14,165,233,0.4); }
+  .demo-result { margin-top: 18px; padding: 18px; border-radius: 6px; color: #fff; transition: background 0.35s; }
+  .demo-cat { font-size: 1.5rem; font-weight: 800; line-height: 1.1; }
+  .demo-city { font-family: 'DM Mono', monospace; font-size: 0.78rem; margin-top: 6px; opacity: 0.95; }
+  .conf-bar { height: 6px; background: rgba(255,255,255,0.3); border-radius: 3px; margin-top: 14px; overflow: hidden; }
+  .conf-fill { height: 100%; background: #fff; border-radius: 3px; transition: width 0.4s ease; }
+  .demo-meta { font-family: 'DM Mono', monospace; font-size: 0.66rem; margin-top: 8px; opacity: 0.92; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .demo-note { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+
+  /* gallery */
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 4px; }
+  .shot { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 8px; cursor: zoom-in; transition: all 0.3s; }
+  .shot:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(14,165,233,0.2); }
+  .shot img { width: 100%; display: block; border-radius: 3px; aspect-ratio: 16/10; object-fit: contain; background: #fff; }
+  .shot figcaption { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: var(--muted); padding: 8px 4px 2px; line-height: 1.4; }
+  .lightbox { position: fixed; inset: 0; z-index: 10000; background: rgba(15,23,42,0.88); display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 6px; background: #fff; }
+
+  @media (max-width:1024px) {
+    .hero-grid { grid-template-columns: 1fr 0.8fr; gap: 32px; }
+    .feat-cols { grid-template-columns: 1fr; gap: 0; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width:768px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-photo { max-width: 320px; margin: 0 auto; order: -1; }
+    .hero-photo::before { inset: 10px -8px -10px 8px; }
+    .photo-chip { left: 8px; }
+    .project-card.featured { padding: 26px 18px; }
+    .gallery { grid-template-columns: 1fr; }
+    .demo-controls { grid-template-columns: 1fr; }
+  }
+
   /* ══ CERTS ══ */
   #certs { background: linear-gradient(135deg, rgba(224,242,254,0.4) 0%, var(--bg) 100%); }
   .certs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
@@ -292,21 +368,29 @@
 <!-- HERO -->
 <div id="hero-section">
   <div id="hero">
-    <div class="hero-tag">// AI & Data Science Engineer — Casablanca, Morocco</div>
+   <div class="hero-grid">
+    <div class="hero-left">
+    <div class="hero-tag">// AI & Data Engineer — Casablanca, Morocco</div>
     <h1 class="hero-name glitch" data-text="YOUSSEF ABDELMOUNIM">
       YOUSSEF<br><span class="highlight">ABDELMOUNIM</span>
     </h1>
-    <p class="hero-desc">Passionate engineer-in-training specializing in AI & Data Science. Full Stack graduate bridging intelligent models with production-ready applications.</p>
+    <p class="hero-desc">Engineer-in-training specializing in AI & Data: Deep Learning, Big Data architectures (Cloudera, Spark ML) and recommender systems — shipped as production-ready React & FastAPI applications.</p>
     <div class="hero-ctas">
       <a href="#projects" class="btn-primary">View Projects</a>
       <a href="#contact"  class="btn-secondary">Get In Touch</a>
     </div>
     <div class="hero-stats">
-      <div class="stat-item"><div class="stat-num">5+</div><div class="stat-label">Projects Built</div></div>
+      <div class="stat-item"><div class="stat-num">6+</div><div class="stat-label">Projects Built</div></div>
       <div class="stat-item"><div class="stat-num">8+</div><div class="stat-label">Certifications</div></div>
-      <div class="stat-item"><div class="stat-num">10+</div><div class="stat-label">Technologies</div></div>
+      <div class="stat-item"><div class="stat-num">15+</div><div class="stat-label">Technologies</div></div>
       <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Languages</div></div>
     </div>
+    </div>
+    <div class="hero-photo">
+      <img src="assets/portrait.jpg" alt="Youssef Abdelmounim" width="900" height="741">
+      <div class="photo-chip">// AI &amp; Data Engineer</div>
+    </div>
+   </div>
   </div>
   <div class="hero-scroll">
     <div class="scroll-line"></div>
@@ -325,7 +409,7 @@
       <div class="about-text reveal">
         <h2 class="section-title">Building the<br><span style="color:var(--accent)">intelligence</span><br>of tomorrow</h2>
         <p>I'm Youssef — an engineering student at <span>EMSI Casablanca</span> pursuing a degree in Artificial Intelligence & Data Science, with a full-stack background from OFPPT.</p>
-        <p>I bridge the gap between <span>ML/AI models</span> and real-world deployments — from configuring Fortinet firewalls to designing Django APIs and training clustering algorithms.</p>
+        <p>I bridge the gap between <span>ML/AI models</span> and real-world deployments — from <span>Deep Learning recommenders</span> and <span>Big Data architectures</span> (Cloudera, Spark ML) to React & FastAPI applications.</p>
         <p>Currently seeking an <span>internship</span> where I can apply my analytical mindset and technical versatility to shape the future of AI.</p>
         <div class="about-links">
           <a href="mailto:youssefabdelmounim15@gmail.com" class="contact-link">✉ Email Me</a>
@@ -352,8 +436,8 @@
       <div class="skill-card">
         <span class="skill-icon">🧠</span>
         <div class="skill-name">AI & Machine Learning</div>
-        <p class="skill-desc">ML, Deep Learning, Clustering Algorithms, Ethics of AI, Big Data pipelines.</p>
-        <div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">TensorFlow</span><span class="skill-tag">Big Data</span><span class="skill-tag">Clustering</span></div>
+        <p class="skill-desc">ML, Deep Learning, Clustering Algorithms, Ethics of AI, recommender systems.</p>
+        <div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">TensorFlow</span><span class="skill-tag">Keras</span><span class="skill-tag">Spark ML</span><span class="skill-tag">Clustering</span></div>
       </div>
       <div class="skill-card">
         <span class="skill-icon">🌐</span>
@@ -384,6 +468,25 @@
         <div class="skill-name">UI/UX & Design</div>
         <p class="skill-desc">Interface prototyping, user experience design, and design system implementation.</p>
         <div class="skill-tags"><span class="skill-tag">Figma</span><span class="skill-tag">HTML5/CSS3</span><span class="skill-tag">Bootstrap</span><span class="skill-tag">UML</span></div>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">🐘</span>
+        <div class="skill-name">Big Data Architecture</div>
+        <p class="skill-desc">Distributed storage and processing architectures for large-scale data and model training.</p>
+        <div class="skill-tags"><span class="skill-tag">Cloudera</span><span class="skill-tag">Hadoop / HDFS</span><span class="skill-tag">Apache Spark</span><span class="skill-tag">Spark ML</span></div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">⚡</span>
+        <div class="skill-name">Deep Learning & Recommenders</div>
+        <p class="skill-desc">Neural networks with embeddings, weighted training and recommendation pipelines.</p>
+        <div class="skill-tags"><span class="skill-tag">Keras</span><span class="skill-tag">Embeddings</span><span class="skill-tag">Spark MLlib</span><span class="skill-tag">scikit-learn</span></div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🔌</span>
+        <div class="skill-name">Backend APIs</div>
+        <p class="skill-desc">REST services exposing ML models and business logic to modern front-ends.</p>
+        <div class="skill-tags"><span class="skill-tag">FastAPI</span><span class="skill-tag">Django REST</span><span class="skill-tag">Node.js</span><span class="skill-tag">REST</span></div>
       </div>
     </div>
   </div>
@@ -434,12 +537,89 @@
     </div>
     <div class="projects-grid reveal">
 
-      <!-- RAG PROJECT — LATEST / FEATURED -->
-      <div class="project-card" style="border-color: rgba(14,165,233,0.4); background: linear-gradient(135deg, rgba(224,242,254,0.6) 0%, #fff 100%);">
+      <!-- MOROCCAN TRAVEL — FEATURED -->
+      <div class="project-card featured" id="moroccan-travel">
+        <div class="project-company">Moroccan Travels — Internship Project</div>
+        <div class="project-header">
+          <div class="project-name" style="font-size:1.6rem">
+            Moroccan Travel — AI Destination Recommender
+            <span class="project-new-badge">Latest</span>
+          </div>
+          <span class="project-tech-badge">React · FastAPI · Deep Learning</span>
+        </div>
+        <div class="project-stack">Stack: <span>React JS, FastAPI, Python, Keras / TensorFlow, pandas, scikit-learn</span></div>
+        <div class="tech-pills">
+          <span class="pill big">Cloudera</span><span class="pill big">Spark ML</span><span class="pill big">Deep Learning</span>
+          <span class="pill">HDFS</span><span class="pill">Embeddings</span><span class="pill">REST API</span><span class="pill">Recommender System</span>
+        </div>
+
+        <div class="feat-cols">
+          <div>
+            <div class="sub-title">// The problem</div>
+            <ul class="project-bullets">
+              <li>Some trips suffer low attendance because of poor seasonal planning.</li>
+              <li>Goal: tell the agency <b>which destination category and which city</b> to promote for each month, age group and sex.</li>
+            </ul>
+            <div class="sub-title">// What I built</div>
+            <ul class="project-bullets">
+              <li><b>Deep Learning classifier</b> (Keras): one embedding layer per categorical feature + a numeric branch (cyclical month, group size, trip duration, previous trips).</li>
+              <li>Trained on <b>5,000 real travel requests</b>, weighted by lead status (Booked = 1.0 → Cancelled = 0.05) so the model learns from real bookings without discarding weak signal.</li>
+              <li>Predicts one of 5 categories — Coastal, Desert Oasis, Imperial Cultural, Mountain, Regional Local — then picks the most-booked real city in that category.</li>
+              <li><b>FastAPI backend</b> serving the recommendations through REST endpoints; <b>React JS</b> front-end for the agency to explore the results.</li>
+              <li><b>Big Data architecture</b> on Cloudera (HDFS storage, Spark ML for distributed training and batch scoring) to scale beyond the current dataset.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="sub-title">// Try the recommender</div>
+            <div class="demo">
+              <div class="demo-controls">
+                <div><label for="d-month">Month</label><select id="d-month"></select></div>
+                <div><label for="d-age">Age group</label><select id="d-age"></select></div>
+                <div><label for="d-sex">Sex</label><select id="d-sex"><option value="F">Female</option><option value="M">Male</option></select></div>
+              </div>
+              <div class="demo-result" id="d-result">
+                <div class="demo-cat" id="d-cat">—</div>
+                <div class="demo-city" id="d-city">—</div>
+                <div class="conf-bar"><div class="conf-fill" id="d-fill" style="width:0"></div></div>
+                <div class="demo-meta"><span id="d-conf">—</span><span id="d-runner">—</span></div>
+              </div>
+              <p class="demo-note">Live lookup of the model's real output table (120 segments = 12 months × 5 age groups × 2 sexes).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-title">// Architecture</div>
+        <div class="arch">
+          <div class="arch-node"><b>Raw requests</b><span>5,000 rows<br>cleaning &amp; PII drop</span></div><div class="arch-arrow">→</div>
+          <div class="arch-node hl"><b>Cloudera / HDFS</b><span>scalable storage<br>Spark ML jobs</span></div><div class="arch-arrow">→</div>
+          <div class="arch-node"><b>Feature eng.</b><span>age group, season,<br>cyclical month, weights</span></div><div class="arch-arrow">→</div>
+          <div class="arch-node hl"><b>Deep Learning</b><span>Keras embeddings<br>+ numeric branch</span></div><div class="arch-arrow">→</div>
+          <div class="arch-node"><b>FastAPI</b><span>REST<br>recommendations</span></div><div class="arch-arrow">→</div>
+          <div class="arch-node"><b>React JS</b><span>agency<br>dashboard</span></div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric"><div class="metric-num">5,000</div><div class="metric-label">Travel requests</div></div>
+          <div class="metric"><div class="metric-num">5</div><div class="metric-label">Destination categories</div></div>
+          <div class="metric"><div class="metric-num">120</div><div class="metric-label">Segments recommended</div></div>
+          <div class="metric"><div class="metric-num">40–45%</div><div class="metric-label">Test accuracy vs 20% random</div></div>
+        </div>
+
+        <div class="sub-title">// Results</div>
+        <div class="gallery">
+          <figure class="shot"><img src="assets/heatmap_female.png" alt="Recommended destination category by month and age — female" loading="lazy"><figcaption>Heatmap — recommended category by month × age (Female)</figcaption></figure>
+          <figure class="shot"><img src="assets/heatmap_male.png" alt="Recommended destination category by month and age — male" loading="lazy"><figcaption>Heatmap — recommended category by month × age (Male)</figcaption></figure>
+          <figure class="shot"><img src="assets/confusion_matrix.png" alt="Confusion matrix on the test set" loading="lazy"><figcaption>Confusion matrix on the test set</figcaption></figure>
+        </div>
+        <p class="demo-note" style="margin-top:14px">Clear seasonal pattern learned by the model: Mountain in winter, Desert in spring and November, Coastal in summer, Imperial Cultural in autumn and for 56+. Accuracy is modest but real on a noisy 5-class problem — the output is a data-driven recommendation, not a guarantee.</p>
+      </div>
+
+
+      <!-- RAG PROJECT -->
+      <div class="project-card">
         <div class="project-header">
           <div class="project-name">
             RAG Chatbot Assistant
-            <span class="project-new-badge">Latest</span>
           </div>
           <span class="project-tech-badge">AI · RAG · LLM</span>
         </div>
@@ -552,6 +732,44 @@
   <span class="footer-text">Casablanca, Morocco</span>
 </footer>
 
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<script>
+/* ── Moroccan Travel recommender demo ── */
+(function(){
+  const DATA = [[1,"18-25","F","Mountain","Midelt",0.4534,"Regional_Local",0.1904],[1,"26-35","F","Mountain","Tahannawt",0.457,"Regional_Local",0.1778],[1,"36-45","F","Mountain","Demnat",0.4534,"Desert_Oasis",0.2039],[1,"46-55","F","Mountain","Tahannawt",0.4611,"Imperial_Cultural",0.2486],[1,"56+","F","Imperial_Cultural","Mekn\u00e8s",0.416,"Mountain",0.3797],[1,"18-25","M","Mountain","Tahannawt",0.4236,"Regional_Local",0.1951],[1,"26-35","M","Mountain","Aziylal",0.432,"Regional_Local",0.1811],[1,"36-45","M","Mountain","Demnat",0.4521,"Desert_Oasis",0.1984],[1,"46-55","M","Mountain","Kh\u00e9nifra",0.475,"Imperial_Cultural",0.2716],[1,"56+","M","Imperial_Cultural","Taza",0.465,"Mountain",0.3712],[2,"18-25","F","Mountain","Midelt",0.3578,"Desert_Oasis",0.2141],[2,"26-35","F","Mountain","Tahannawt",0.366,"Desert_Oasis",0.2181],[2,"36-45","F","Mountain","Demnat",0.3684,"Desert_Oasis",0.2463],[2,"46-55","F","Mountain","Tahannawt",0.3782,"Imperial_Cultural",0.2839],[2,"56+","F","Imperial_Cultural","Mekn\u00e8s",0.478,"Mountain",0.2984],[2,"18-25","M","Mountain","Tahannawt",0.3303,"Desert_Oasis",0.2159],[2,"26-35","M","Mountain","Aziylal",0.341,"Desert_Oasis",0.2161],[2,"36-45","M","Mountain","Demnat",0.3608,"Desert_Oasis",0.2429],[2,"46-55","M","Mountain","Kh\u00e9nifra",0.3877,"Imperial_Cultural",0.2994],[2,"56+","M","Imperial_Cultural","Taza",0.5181,"Mountain",0.3043],[3,"18-25","F","Desert_Oasis","Zagora",0.3311,"Imperial_Cultural",0.2023],[3,"26-35","F","Desert_Oasis","Zagora",0.3287,"Imperial_Cultural",0.2235],[3,"36-45","F","Desert_Oasis","Zagora",0.3356,"Imperial_Cultural",0.3253],[3,"46-55","F","Imperial_Cultural","T\u00e9touan",0.4547,"Desert_Oasis",0.2689],[3,"56+","F","Imperial_Cultural","Mekn\u00e8s",0.6706,"Desert_Oasis",0.1841],[3,"18-25","M","Desert_Oasis","Arfoud",0.3147,"Imperial_Cultural",0.1942],[3,"26-35","M","Desert_Oasis","Tifariti",0.3118,"Imperial_Cultural",0.2151],[3,"36-45","M","Imperial_Cultural","El Kelaa des Sraghna",0.3196,"Desert_Oasis",0.318],[3,"46-55","M","Imperial_Cultural","F\u00e8s",0.4769,"Desert_Oasis",0.234],[3,"56+","M","Imperial_Cultural","Sefrou",0.7036,"Desert_Oasis",0.1446],[4,"18-25","F","Desert_Oasis","Zagora",0.3153,"Imperial_Cultural",0.227],[4,"26-35","F","Desert_Oasis","Zagora",0.3124,"Imperial_Cultural",0.254],[4,"36-45","F","Imperial_Cultural","Oujda-Angad",0.3839,"Desert_Oasis",0.3057],[4,"46-55","F","Imperial_Cultural","T\u00e9touan",0.5172,"Desert_Oasis",0.2312],[4,"56+","F","Imperial_Cultural","Mekn\u00e8s",0.6904,"Desert_Oasis",0.1741],[4,"18-25","M","Desert_Oasis","Arfoud",0.2836,"Imperial_Cultural",0.2106],[4,"26-35","M","Desert_Oasis","Tifariti",0.2801,"Imperial_Cultural",0.2375],[4,"36-45","M","Imperial_Cultural","El Kelaa des Sraghna",0.373,"Desert_Oasis",0.2729],[4,"46-55","M","Imperial_Cultural","F\u00e8s",0.5197,"Desert_Oasis",0.2019],[4,"56+","M","Imperial_Cultural","Sefrou",0.7077,"Desert_Oasis",0.1477],[5,"18-25","F","Coastal","Fnidq",0.2959,"Imperial_Cultural",0.1919],[5,"26-35","F","Coastal","Mehdya",0.279,"Imperial_Cultural",0.2148],[5,"36-45","F","Imperial_Cultural","Oujda-Angad",0.351,"Desert_Oasis",0.2223],[5,"46-55","F","Imperial_Cultural","T\u00e9touan",0.4781,"Desert_Oasis",0.1692],[5,"56+","F","Imperial_Cultural","Mekn\u00e8s",0.6507,"Desert_Oasis",0.146],[5,"18-25","M","Coastal","Bouknadel",0.316,"Regional_Local",0.1814],[5,"26-35","M","Coastal","Rabat",0.3014,"Imperial_Cultural",0.1976],[5,"36-45","M","Imperial_Cultural","El Kelaa des Sraghna",0.3266,"Coastal",0.2243],[5,"46-55","M","Imperial_Cultural","F\u00e8s",0.4612,"Mountain",0.1812],[5,"56+","M","Imperial_Cultural","Sefrou",0.6505,"Mountain",0.1337],[6,"18-25","F","Coastal","Fnidq",0.4501,"Regional_Local",0.2192],[6,"26-35","F","Coastal","Agadir",0.4388,"Regional_Local",0.2053],[6,"36-45","F","Coastal","Moulay Bousselham",0.3963,"Mountain",0.1827],[6,"46-55","F","Coastal","Azemmour",0.3389,"Imperial_Cultural",0.2848],[6,"56+","F","Imperial_Cultural","T\u00e9touan",0.4797,"Coastal",0.1999],[6,"18-25","M","Coastal","Agadir",0.4524,"Regional_Local",0.2222],[6,"26-35","M","Coastal","M'diq",0.4422,"Regional_Local",0.2076],[6,"36-45","M","Coastal","Fnidq",0.3975,"Mountain",0.1931],[6,"46-55","M","Coastal","Moulay Bousselham",0.3284,"Imperial_Cultural",0.2817],[6,"56+","M","Imperial_Cultural","Kenitra",0.4901,"Mountain",0.2034],[7,"18-25","F","Coastal","Fnidq",0.4565,"Regional_Local",0.2471],[7,"26-35","F","Coastal","Agadir",0.4525,"Regional_Local",0.2291],[7,"36-45","F","Coastal","Moulay Bousselham",0.4356,"Mountain",0.169],[7,"46-55","F","Coastal","Azemmour",0.3577,"Imperial_Cultural",0.2696],[7,"56+","F","Imperial_Cultural","T\u00e9touan",0.47,"Coastal",0.2229],[7,"18-25","M","Coastal","Agadir",0.452,"Regional_Local",0.2441],[7,"26-35","M","Coastal","M'diq",0.4461,"Regional_Local",0.2264],[7,"36-45","M","Coastal","Fnidq",0.4239,"Mountain",0.1828],[7,"46-55","M","Coastal","Moulay Bousselham",0.3402,"Imperial_Cultural",0.2775],[7,"56+","M","Imperial_Cultural","Kenitra",0.4896,"Coastal",0.2043],[8,"18-25","F","Coastal","Fnidq",0.4262,"Regional_Local",0.2409],[8,"26-35","F","Coastal","Agadir",0.4248,"Regional_Local",0.2203],[8,"36-45","F","Coastal","Moulay Bousselham",0.3856,"Imperial_Cultural",0.2],[8,"46-55","F","Imperial_Cultural","T\u00e9touan",0.3354,"Coastal",0.2865],[8,"56+","F","Imperial_Cultural","T\u00e9touan",0.5428,"Mountain",0.1576],[8,"18-25","M","Coastal","Agadir",0.4221,"Regional_Local",0.2354],[8,"26-35","M","Coastal","M'diq",0.4153,"Regional_Local",0.2185],[8,"36-45","M","Coastal","Fnidq",0.3687,"Imperial_Cultural",0.2179],[8,"46-55","M","Imperial_Cultural","Taroudannt",0.3623,"Coastal",0.2667],[8,"56+","M","Imperial_Cultural","Kenitra",0.5705,"Mountain",0.1577],[9,"18-25","F","Coastal","Skhirate",0.2786,"Imperial_Cultural",0.2193],[9,"26-35","F","Coastal","Cabo Bojador",0.2691,"Imperial_Cultural",0.2433],[9,"36-45","F","Imperial_Cultural","Taza",0.3641,"Desert_Oasis",0.218],[9,"46-55","F","Imperial_Cultural","Chichaoua",0.505,"Desert_Oasis",0.2175],[9,"56+","F","Imperial_Cultural","T\u00e9touan",0.678,"Desert_Oasis",0.1639],[9,"18-25","M","Coastal","M'diq",0.266,"Imperial_Cultural",0.2294],[9,"26-35","M","Imperial_Cultural","El Kelaa des Sraghna",0.2565,"Coastal",0.2522],[9,"36-45","M","Imperial_Cultural","Kenitra",0.3936,"Desert_Oasis",0.2331],[9,"46-55","M","Imperial_Cultural","Sal\u00e9",0.5385,"Desert_Oasis",0.2122],[9,"56+","M","Imperial_Cultural","Taroudannt",0.6999,"Desert_Oasis",0.1554],[10,"18-25","F","Imperial_Cultural","El Kelaa des Sraghna",0.2646,"Desert_Oasis",0.252],[10,"26-35","F","Imperial_Cultural","Taza",0.283,"Desert_Oasis",0.2617],[10,"36-45","F","Imperial_Cultural","Taza",0.3959,"Desert_Oasis",0.2787],[10,"46-55","F","Imperial_Cultural","Chichaoua",0.5481,"Desert_Oasis",0.2382],[10,"56+","F","Imperial_Cultural","T\u00e9touan",0.7123,"Desert_Oasis",0.1742],[10,"18-25","M","Imperial_Cultural","Oujda-Angad",0.2734,"Desert_Oasis",0.2644],[10,"26-35","M","Imperial_Cultural","El Kelaa des Sraghna",0.294,"Desert_Oasis",0.2744],[10,"36-45","M","Imperial_Cultural","Kenitra",0.4232,"Desert_Oasis",0.2822],[10,"46-55","M","Imperial_Cultural","Sal\u00e9",0.5793,"Desert_Oasis",0.2285],[10,"56+","M","Imperial_Cultural","Taroudannt",0.7388,"Desert_Oasis",0.1566],[11,"18-25","F","Desert_Oasis","Tifariti",0.2992,"Mountain",0.2159],[11,"26-35","F","Desert_Oasis","Errachidia",0.3043,"Imperial_Cultural",0.229],[11,"36-45","F","Desert_Oasis","Ouarzazate",0.3211,"Imperial_Cultural",0.3157],[11,"46-55","F","Imperial_Cultural","Chichaoua",0.4605,"Desert_Oasis",0.2701],[11,"56+","F","Imperial_Cultural","T\u00e9touan",0.6709,"Desert_Oasis",0.1858],[11,"18-25","M","Desert_Oasis","Ouarzazate",0.3186,"Imperial_Cultural",0.2254],[11,"26-35","M","Desert_Oasis","Zagora",0.3247,"Imperial_Cultural",0.2433],[11,"36-45","M","Imperial_Cultural","Kenitra",0.3425,"Desert_Oasis",0.3212],[11,"46-55","M","Imperial_Cultural","Sal\u00e9",0.5124,"Desert_Oasis",0.2432],[11,"56+","M","Imperial_Cultural","Taroudannt",0.7049,"Desert_Oasis",0.1633],[12,"18-25","F","Mountain","Midelt",0.4063,"Desert_Oasis",0.1875],[12,"26-35","F","Mountain","Tahannawt",0.4093,"Desert_Oasis",0.1918],[12,"36-45","F","Mountain","Demnat",0.4099,"Desert_Oasis",0.2181],[12,"46-55","F","Mountain","Tahannawt",0.393,"Imperial_Cultural",0.3129],[12,"56+","F","Imperial_Cultural","Mekn\u00e8s",0.5081,"Mountain",0.2937],[12,"18-25","M","Mountain","Tahannawt",0.3852,"Desert_Oasis",0.2024],[12,"26-35","M","Mountain","Aziylal",0.3921,"Desert_Oasis",0.204],[12,"36-45","M","Mountain","Demnat",0.403,"Imperial_Cultural",0.236],[12,"46-55","M","Mountain","Kh\u00e9nifra",0.3829,"Imperial_Cultural",0.361],[12,"56+","M","Imperial_Cultural","Taza",0.5551,"Mountain",0.278]];
+  // [month, age, sex, category, city, confidence, runnerUp, runnerUpConf]
+  const LABELS={Mountain:'Mountain',Desert_Oasis:'Desert Oasis',Coastal:'Coastal',Imperial_Cultural:'Imperial Cultural',Regional_Local:'Regional Local'};
+  const COLORS={Mountain:'#0e9fb0',Desert_Oasis:'#d62728',Coastal:'#1f77b4',Imperial_Cultural:'#d45fb3',Regional_Local:'#8c564b'};
+  const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const AGES=['18-25','26-35','36-45','46-55','56+'];
+  const m=document.getElementById('d-month'), a=document.getElementById('d-age'), s=document.getElementById('d-sex');
+  if(!m) return;
+  MONTHS.forEach((n,i)=>m.add(new Option(n,i+1)));
+  AGES.forEach(n=>a.add(new Option(n,n)));
+  function update(){
+    const r=DATA.find(x=>x[0]==m.value&&x[1]===a.value&&x[2]===s.value);
+    if(!r) return;
+    document.getElementById('d-cat').textContent=LABELS[r[3]]||r[3];
+    document.getElementById('d-city').textContent='Top city: '+r[4];
+    document.getElementById('d-fill').style.width=(r[5]*100).toFixed(0)+'%';
+    document.getElementById('d-conf').textContent='Confidence '+(r[5]*100).toFixed(1)+'%';
+    document.getElementById('d-runner').textContent='Runner-up: '+(LABELS[r[6]]||r[6])+' ('+(r[7]*100).toFixed(1)+'%)';
+    document.getElementById('d-result').style.background=COLORS[r[3]]||'#0ea5e9';
+  }
+  [m,a,s].forEach(e=>e.addEventListener('change',update));
+  m.value=7; a.value='26-35'; update();
+})();
+
+/* ── Lightbox ── */
+(function(){
+  const lb=document.getElementById('lightbox'), img=lb.querySelector('img');
+  document.querySelectorAll('.shot img').forEach(el=>el.addEventListener('click',()=>{img.src=el.src;img.alt=el.alt;lb.classList.add('open');}));
+  lb.addEventListener('click',()=>lb.classList.remove('open'));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+})();
+
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* ── Hamburger ── */
@@ -704,6 +922,7 @@ if (window.matchMedia('(pointer: fine)').matches) {
   }
   requestAnimationFrame(init);
 })();
+
 
 /* ── Scroll reveal ── */
 const io=new IntersectionObserver(entries=>{
