@@ -334,6 +334,35 @@
     .timeline { padding-left: 24px; }
     .timeline-dot { left: -28px; }
   }
+
+  /* ══ UPDATE: scroll interactions ══ */
+  .progress{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent3));transform-origin:left;transform:scaleX(0);z-index:300}
+  .nav-links a.active{color:var(--accent)} .nav-links a.active::after{width:100%}
+  .nav-links a.nav-cta{background:var(--accent);color:#fff;padding:8px 16px;border-radius:4px}
+  .nav-links a.nav-cta::after{display:none} .nav-links a.nav-cta:hover{background:var(--accent3);color:#fff}
+  .caret{color:var(--accent);animation:blink 1s steps(1) infinite} @keyframes blink{50%{opacity:0}}
+  .stg{opacity:0;translate:0 30px;transition:opacity .7s ease var(--d,0s),translate .7s ease var(--d,0s),transform .3s,box-shadow .3s,background .3s,border-color .3s}
+  .stg.visible{opacity:1;translate:0 0}
+  .timeline::before{transform-origin:top;transform:scaleY(var(--tl,0))}
+  .timeline-sep{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;margin:8px 0 36px -36px;padding-left:36px}
+  .filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  .filter button{font-family:'DM Mono',monospace;font-size:.72rem;padding:8px 16px;border:1px solid rgba(14,165,233,.4);background:transparent;color:var(--muted);border-radius:999px;cursor:pointer;transition:all .25s}
+  .filter button:hover{color:var(--accent);border-color:var(--accent)}
+  .filter button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .project-card.hide{display:none}
+  .split{display:grid;grid-template-columns:1fr 1.15fr;gap:32px;align-items:start}
+  .split .shot{position:sticky;top:96px}
+  .rail{position:fixed;left:20px;bottom:0;display:none;flex-direction:column;align-items:center;gap:14px;z-index:150}
+  .rail a{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--muted);text-decoration:none;writing-mode:vertical-rl;letter-spacing:.15em;transition:all .25s}
+  .rail a:hover{color:var(--accent);transform:translateY(-4px)}
+  .rail::after{content:'';width:1px;height:70px;background:var(--accent)}
+  @media(min-width:1380px){.rail{display:flex}}
+  #toTop{position:fixed;right:24px;bottom:24px;width:44px;height:44px;border-radius:50%;border:1px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer;font-size:1.1rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:150}
+  #toTop.show{opacity:1;pointer-events:auto} #toTop:hover{transform:translateY(-3px)}
+  .li-big{display:inline-block;margin:28px 0 8px;padding:16px 34px;background:#0a66c2;color:#fff;font-weight:700;text-decoration:none;border-radius:4px;transition:all .3s}
+  .li-big:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(10,102,194,.35)}
+  @media(max-width:900px){.split{grid-template-columns:1fr}.split .shot{position:static}}
+  @media(prefers-reduced-motion:reduce){.stg{opacity:1;translate:none;transition:none}.caret{animation:none}.timeline::before{transform:none}}
 </style>
 </head>
 <body>
@@ -343,6 +372,7 @@
 <canvas id="bg-canvas"></canvas>
 
 <!-- NAV -->
+<div class="progress" id="progress"></div>
 <nav>
   <a class="nav-logo" href="#hero-section">YA</a>
   <ul class="nav-links">
@@ -351,6 +381,7 @@
     <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li><a class="nav-cta" href="https://www.linkedin.com/in/youssef-abdelmounim-776874257/" target="_blank" rel="noopener">LinkedIn</a></li>
   </ul>
   <button class="hamburger" id="hamburger" aria-label="Toggle menu">
     <span></span><span></span><span></span>
@@ -363,6 +394,7 @@
   <a href="#experience" onclick="closeMenu()">Experience</a>
   <a href="#projects"   onclick="closeMenu()">Projects</a>
   <a href="#contact"    onclick="closeMenu()">Contact</a>
+  <a href="https://www.linkedin.com/in/youssef-abdelmounim-776874257/" target="_blank" rel="noopener">LinkedIn</a>
 </div>
 
 <!-- HERO -->
@@ -370,20 +402,21 @@
   <div id="hero">
    <div class="hero-grid">
     <div class="hero-left">
-    <div class="hero-tag">// AI & Data Engineer — Casablanca, Morocco</div>
+    <div class="hero-tag">// <span id="typed">AI & Data Engineer</span><span class="caret">|</span> — Casablanca, Morocco</div>
     <h1 class="hero-name glitch" data-text="YOUSSEF ABDELMOUNIM">
       YOUSSEF<br><span class="highlight">ABDELMOUNIM</span>
     </h1>
-    <p class="hero-desc">Engineer-in-training specializing in AI & Data: Deep Learning, Big Data architectures (Cloudera, Spark ML) and recommender systems — shipped as production-ready React & FastAPI applications.</p>
+    <p class="hero-desc">5th-year engineering student (AI &amp; Distributed Networks, EMSI) building real-time Big Data pipelines, ML/DL models and agentic RAG systems — from Kafka and Spark to FastAPI and React. Looking for a final-year internship (PFE) or junior role in Data Engineering / Data Science.</p>
     <div class="hero-ctas">
       <a href="#projects" class="btn-primary">View Projects</a>
       <a href="#contact"  class="btn-secondary">Get In Touch</a>
+      <a href="https://www.linkedin.com/in/youssef-abdelmounim-776874257/" target="_blank" rel="noopener" class="btn-secondary">in LinkedIn</a>
     </div>
     <div class="hero-stats">
-      <div class="stat-item"><div class="stat-num">6+</div><div class="stat-label">Projects Built</div></div>
-      <div class="stat-item"><div class="stat-num">8+</div><div class="stat-label">Certifications</div></div>
-      <div class="stat-item"><div class="stat-num">15+</div><div class="stat-label">Technologies</div></div>
-      <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Languages</div></div>
+      <div class="stat-item"><div class="stat-num" data-count="10" data-suffix="+">0</div><div class="stat-label">Projects</div></div>
+      <div class="stat-item"><div class="stat-num" data-count="8" data-suffix="+">0</div><div class="stat-label">Certifications</div></div>
+      <div class="stat-item"><div class="stat-num" data-count="30" data-suffix="+">0</div><div class="stat-label">Technologies</div></div>
+      <div class="stat-item"><div class="stat-num" data-count="3">0</div><div class="stat-label">Languages</div></div>
     </div>
     </div>
     <div class="hero-photo">
@@ -408,9 +441,9 @@
     <div class="about-grid">
       <div class="about-text reveal">
         <h2 class="section-title">Building the<br><span style="color:var(--accent)">intelligence</span><br>of tomorrow</h2>
-        <p>I'm Youssef — an engineering student at <span>EMSI Casablanca</span> pursuing a degree in Artificial Intelligence & Data Science, with a full-stack background from OFPPT.</p>
-        <p>I bridge the gap between <span>ML/AI models</span> and real-world deployments — from <span>Deep Learning recommenders</span> and <span>Big Data architectures</span> (Cloudera, Spark ML) to React & FastAPI applications.</p>
-        <p>Currently seeking an <span>internship</span> where I can apply my analytical mindset and technical versatility to shape the future of AI.</p>
+        <p>I'm Youssef — an engineering student at <span>EMSI Casablanca</span> in my 5th year of the Artificial Intelligence &amp; Distributed Networks programme, with a full-stack background from OFPPT.</p>
+        <p>I bridge the gap between <span>ML/AI models</span> and real-world deployments — from <span>Kafka + Spark streaming pipelines</span> and <span>agentic RAG</span> to <span>Deep Learning recommenders</span>, all served through React &amp; FastAPI.</p>
+        <p>Currently seeking a <span>final-year internship (PFE)</span> or junior role where I can apply my analytical mindset and technical versatility to shape the future of AI.</p>
         <div class="about-links">
           <a href="mailto:youssefabdelmounim15@gmail.com" class="contact-link">✉ Email Me</a>
           <a href="https://github.com/youssefabdelmounim" target="_blank" class="contact-link">⌥ GitHub</a>
@@ -433,6 +466,9 @@
       <div class="section-line"></div>
     </div>
     <div class="skills-grid reveal">
+      <div class="skill-card"><span class="skill-icon">🚰</span><div class="skill-name">Data Engineering & Streaming</div><p class="skill-desc">Real-time ingestion, orchestration and lakehouse storage with the Medallion architecture.</p><div class="skill-tags"><span class="skill-tag">Kafka</span><span class="skill-tag">Spark Streaming</span><span class="skill-tag">Delta Lake</span><span class="skill-tag">Airflow</span><span class="skill-tag">MinIO</span></div></div>
+      <div class="skill-card"><span class="skill-icon">🤖</span><div class="skill-name">GenAI & Agents</div><p class="skill-desc">Agentic and multimodal RAG with human-in-the-loop validation and tool use over MCP.</p><div class="skill-tags"><span class="skill-tag">LangChain</span><span class="skill-tag">LangGraph</span><span class="skill-tag">MCP</span><span class="skill-tag">FAISS</span><span class="skill-tag">Qdrant</span><span class="skill-tag">Q-Learning</span></div></div>
+      <div class="skill-card"><span class="skill-icon">👁️</span><div class="skill-name">Deep Learning, NLP & Vision</div><p class="skill-desc">Models on tabular data, images and text.</p><div class="skill-tags"><span class="skill-tag">PyTorch</span><span class="skill-tag">CNN</span><span class="skill-tag">LSTM / GRU</span><span class="skill-tag">Seq2Seq</span><span class="skill-tag">NLP</span></div></div>
       <div class="skill-card">
         <span class="skill-icon">🧠</span>
         <div class="skill-name">AI & Machine Learning</div>
@@ -496,10 +532,21 @@
 <section id="experience">
   <div class="inner">
     <div class="section-header reveal">
-      <span class="section-tag">03 / Experience</span>
+      <span class="section-tag">03 / Experience &amp; Education</span>
       <div class="section-line"></div>
     </div>
     <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">07/2026 — 08/2026</div>
+        <div class="timeline-company">Moroccan Travels</div>
+        <div class="timeline-role">External Data / Machine Learning Internship</div>
+        <ul class="timeline-bullets">
+          <li><b>Goal:</b> recommend the most profitable city category for each month to reduce low-attendance departures.</li>
+          <li><b>Modelling:</b> Random Forest prototypes, then a Keras neural network with embeddings.</li>
+          <li><b>Delivery:</b> model exposed through a FastAPI service.</li>
+        </ul>
+      </div>
       <div class="timeline-item reveal">
         <div class="timeline-dot"></div>
         <div class="timeline-date">07/2025 — Casablanca, Morocco</div>
@@ -524,6 +571,10 @@
           <li><b>Teamwork:</b> Collaborated on front-end to ensure visual and technical consistency.</li>
         </ul>
       </div>
+      <div class="timeline-sep">// Education</div>
+      <div class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-date">2024 — Present</div><div class="timeline-company">EMSI Casablanca</div><div class="timeline-role">Engineering Cycle — Artificial Intelligence &amp; Distributed Networks</div><ul class="timeline-bullets"><li>Data mining, machine learning, deep learning, computer vision, multi-agent systems, Big Data architecture (Hadoop, Cloudera, Spark).</li></ul></div>
+      <div class="timeline-item reveal"><div class="timeline-dot" style="background:var(--accent2)"></div><div class="timeline-date">2022 — 2024</div><div class="timeline-company">OFPPT</div><div class="timeline-role">Specialised Technician — Digital Development</div><ul class="timeline-bullets"><li>Web development, databases, design, Agile, Laravel, React.js, JavaScript, Cloud.</li></ul></div>
+      <div class="timeline-item reveal"><div class="timeline-dot" style="background:var(--accent3)"></div><div class="timeline-date">2021 — 2022</div><div class="timeline-company">Lycée Al Yawm, Casablanca</div><div class="timeline-role">Baccalauréat — Physical Sciences</div></div>
     </div>
   </div>
 </section>
@@ -535,10 +586,11 @@
       <span class="section-tag">04 / Projects</span>
       <div class="section-line"></div>
     </div>
+    <div class="filter" id="filter"><button class="on" data-f="all">All</button><button data-f="data">Big Data &amp; Data Eng.</button><button data-f="ai">AI &amp; GenAI</button><button data-f="web">Web &amp; Mobile</button><button data-f="devops">DevOps</button></div>
     <div class="projects-grid reveal">
 
       <!-- MOROCCAN TRAVEL — FEATURED -->
-      <div class="project-card featured" id="moroccan-travel">
+      <div class="project-card featured" id="moroccan-travel" data-cat="ai data">
         <div class="project-company">Moroccan Travels — Internship Project</div>
         <div class="project-header">
           <div class="project-name" style="font-size:1.6rem">
@@ -615,25 +667,48 @@
       </div>
 
 
-      <!-- RAG PROJECT -->
-      <div class="project-card">
-        <div class="project-header">
-          <div class="project-name">
-            RAG Chatbot Assistant
-          </div>
-          <span class="project-tech-badge">AI · RAG · LLM</span>
-        </div>
-        <div class="project-stack">Stack: <span>Python, LangChain, OpenAI API, FAISS, FastAPI, React, ChromaDB</span></div>
-        <ul class="project-bullets">
-          <li>Retrieval-Augmented Generation (RAG) pipeline for intelligent document Q&A.</li>
-          <li>Ingests PDFs, Word docs, and web pages into a vector database (FAISS / ChromaDB) for semantic search.</li>
-          <li>LangChain orchestration with prompt engineering for contextual, accurate LLM responses.</li>
-          <li>FastAPI backend exposing REST endpoints; React chat UI with streaming response support.</li>
-          <li>Supports multi-document sessions, citation tracing, and conversation memory.</li>
-        </ul>
+      <div class="project-card featured" data-cat="ai">
+        <div class="project-company">Integrative project — Multimodal Generative AI</div>
+        <div class="project-header"><div class="project-name" style="font-size:1.5rem">MaintiDoc — GPU Maintenance Assistant <span class="project-new-badge">New</span></div><span class="project-tech-badge">Agentic · Multimodal RAG</span></div>
+        <div class="project-stack">Stack: <span>Qwen (LLM/VLM), LangGraph, MCP, FastAPI, Qdrant, PostgreSQL, MinIO, Docker Compose</span></div>
+        <div class="tech-pills"><span class="pill big">LangGraph</span><span class="pill big">MCP</span><span class="pill big">Multimodal RAG</span><span class="pill">Qdrant</span><span class="pill">Docker Compose</span></div>
+        <div class="split"><div>
+          <div class="sub-title">// What it does</div><ul class="project-bullets"><li><b>PC diagnosis:</b> the agent inspects the machine through MCP tools (hardware, drivers, temperatures, CPU/RAM/GPU load) and finds the cause of failures or slowdowns.</li><li><b>GPU optimisation:</b> detects bottlenecks and under-use, then recommends how to use the GPU better.</li><li>Answers are sourced from manuals, schemas and photos.</li></ul>
+          <div class="sub-title">// Safety by design</div><ul class="project-bullets"><li>Human validation before any action; every proposed tweak is <b>dry-run</b> first, with an automatic backup before changes and a rollback path.</li><li>The interface shows a GPU health score, driver status and reversible optimisations the user ticks one by one.</li></ul>
+        </div><figure class="shot"><img src="assets/maintidoc.png" alt="MaintiDoc — GPU Maintenance Assistant" loading="lazy"><figcaption>MaintiDoc — PC / GPU info page with a health score and approvable optimisations (click to zoom)</figcaption></figure></div>
+      </div>
+      <div class="project-card featured" data-cat="ai">
+        <div class="project-company">Final-year project (PFA)</div>
+        <div class="project-header"><div class="project-name" style="font-size:1.5rem">Agentic Graph-Vector RAG <span class="project-new-badge">New</span></div><span class="project-tech-badge">Knowledge Graph · RL</span></div>
+        <div class="project-stack">Stack: <span>Python, LangChain, LangGraph, FAISS, Neo4j Aura, Q-Learning, Kubernetes (Minikube)</span></div>
+        <div class="tech-pills"><span class="pill big">Graph RAG</span><span class="pill big">FAISS</span><span class="pill big">Neo4j</span><span class="pill">Q-Learning</span><span class="pill">Kubernetes</span></div>
+        <div class="split"><div>
+          <div class="sub-title">// The problem</div><ul class="project-bullets"><li>Question-answering over a doctoral thesis in geochemistry (volcanic arc of the South Aegean).</li><li>Pure vector search misses relations between entities; pure graph search misses semantic matches.</li></ul>
+          <div class="sub-title">// What I built</div><ul class="project-bullets"><li>Pipeline: chunking, NER (HuggingFace), LangChain embeddings into FAISS, and a Neo4j knowledge graph with Louvain community detection.</li><li>An <b>agent</b> using Q-Learning picks between vector and graph retrieval, with a reward monitor tab to follow learning.</li><li>Deployed on <b>Kubernetes</b> (Minikube); the UI shows the relation graph and clusters behind each answer.</li></ul>
+        </div><figure class="shot"><img src="assets/agentic-rag.png" alt="Agentic Graph-Vector RAG" loading="lazy"><figcaption>Agentic Graph-Vector RAG — answer with relation graph and Louvain clusters (click to zoom)</figcaption></figure></div>
+      </div>
+      <div class="project-card" data-cat="data ai">
+        <div class="project-header"><div class="project-name">CryptoPulse</div><span class="project-tech-badge">Big Data · Decision support</span></div>
+        <div class="project-stack">Stack: <span>Apache Kafka, Spark Structured Streaming, Delta Lake, Spark MLlib, FastAPI, React</span></div>
+        <ul class="project-bullets"><li>End-to-end platform: crypto market streams ingested through Kafka.</li><li>Processing and storage in Delta Lake; predictive models built with Spark MLlib.</li><li>Models served by a FastAPI API and shown in a React decision-support dashboard.</li></ul>
+      </div>
+      <div class="project-card" data-cat="data">
+        <div class="project-header"><div class="project-name">Real-Time Big Data Streaming Platform</div><span class="project-tech-badge">Streaming · Medallion</span></div>
+        <div class="project-stack">Stack: <span>Apache Kafka, MinIO, Apache Airflow, PostgreSQL, Docker</span></div>
+        <ul class="project-bullets"><li>Ingestion, orchestration and storage following the Medallion architecture.</li><li>Airflow-orchestrated flows; containerised with Docker.</li></ul>
+      </div>
+      <div class="project-card" data-cat="ai">
+        <div class="project-header"><div class="project-name">AI Music Analytics & Studio</div><span class="project-tech-badge">Deep Learning</span></div>
+        <div class="project-stack">Stack: <span>Python, PyTorch, TensorFlow/Keras, CNN, RNN, LSTM, GRU, Seq2Seq</span></div>
+        <ul class="project-bullets"><li>Deep Learning on tabular data (Spotify), images (GTZAN spectrograms) and text (lyrics).</li></ul>
+      </div>
+      <div class="project-card" data-cat="ai">
+        <div class="project-header"><div class="project-name">Fuel Consumption Prediction</div><span class="project-tech-badge">Data Mining</span></div>
+        <div class="project-stack">Stack: <span>Python, Pandas, NumPy, scikit-learn, Matplotlib, Seaborn</span></div>
+        <ul class="project-bullets"><li>Auto MPG dataset: EDA, preprocessing, feature engineering and supervised learning.</li></ul>
       </div>
 
-      <div class="project-card">
+      <div class="project-card" data-cat="web">
         <div class="project-header">
           <div class="project-name">PrediFoot</div>
           <span class="project-tech-badge">.NET · Web</span>
@@ -647,7 +722,7 @@
         </ul>
       </div>
 
-      <div class="project-card">
+      <div class="project-card" data-cat="devops">
         <div class="project-header">
           <div class="project-name">DevOps CI/CD Pipeline</div>
           <span class="project-tech-badge">DevOps · Java</span>
@@ -661,7 +736,7 @@
         </ul>
       </div>
 
-      <div class="project-card">
+      <div class="project-card" data-cat="web">
         <div class="project-header">
           <div class="project-name">Prestige Immobilier</div>
           <span class="project-tech-badge">Django · Web</span>
@@ -675,7 +750,7 @@
         </ul>
       </div>
 
-      <div class="project-card">
+      <div class="project-card" data-cat="web">
         <div class="project-header">
           <div class="project-name">TravelGo</div>
           <span class="project-tech-badge">React Native · Mobile</span>
@@ -717,7 +792,8 @@
 <section id="contact">
   <div class="contact-inner reveal">
     <div class="contact-title">Let's build<br><span>something great</span></div>
-    <p class="contact-subtitle">Open to internships in AI, Data Science, and Full Stack Development.<br>Based in Casablanca, Morocco — available immediately.</p>
+    <p class="contact-subtitle">Looking for a final-year internship (PFE) or a junior role in Data Engineering / Data Science.<br>Based in Casablanca, Morocco.</p>
+    <a class="li-big" href="https://www.linkedin.com/in/youssef-abdelmounim-776874257/" target="_blank" rel="noopener">Connect with me on LinkedIn</a>
     <div class="contact-links">
       <a href="mailto:youssefabdelmounim15@gmail.com" class="contact-link">✉ youssefabdelmounim15@gmail.com</a>
       <a href="tel:+212695409824" class="contact-link">📞 +212 695 409 824</a>
@@ -732,6 +808,8 @@
   <span class="footer-text">Casablanca, Morocco</span>
 </footer>
 
+<div class="rail"><a href="https://www.linkedin.com/in/youssef-abdelmounim-776874257/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/youssefabdelmounim" target="_blank" rel="noopener">GitHub</a><a href="mailto:youssefabdelmounim15@gmail.com">Email</a></div>
+<button id="toTop" aria-label="Back to top">↑</button>
 <div class="lightbox" id="lightbox"><img alt=""></div>
 
 <script>
@@ -929,6 +1007,45 @@ const io=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});
 },{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+<script>
+(function(){
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches, fine=matchMedia('(pointer:fine)').matches;
+  const pr=document.getElementById('progress'), tl=document.querySelector('.timeline'), ph=document.querySelector('.hero-photo'), tt=document.getElementById('toTop'), de=document.documentElement;
+  function onScroll(){
+    const y=de.scrollTop; pr.style.transform='scaleX('+(y/(de.scrollHeight-de.clientHeight||1))+')';
+    tt.classList.toggle('show',y>800);
+    if(tl){const r=tl.getBoundingClientRect(); tl.style.setProperty('--tl',Math.min(1,Math.max(0,(innerHeight*.75-r.top)/r.height)));}
+    if(ph&&!rm) ph.style.translate='0 '+Math.min(y,700)*.07+'px';
+  }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  tt.onclick=()=>scrollTo({top:0,behavior:rm?'auto':'smooth'});
+  // staggered reveal for grids
+  const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');sio.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll('.skills-grid,.certs-grid,.projects-grid').forEach(g=>{g.classList.remove('reveal');[...g.children].forEach((c,i)=>{c.classList.add('stg');c.style.setProperty('--d',(i%3)*.09+'s');sio.observe(c);});});
+  // counters
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,n=+el.dataset.count,suf=el.dataset.suffix||'';
+    if(rm){el.textContent=n+suf;return;}
+    setTimeout(()=>{const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-k,3)))+(k===1?suf:'');if(k<1)requestAnimationFrame(f);})(t0);},el.closest('.hero-stats')?1200:0);}),{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+  // active nav
+  const links=[...document.querySelectorAll('.nav-links a[href^="#"]')];
+  const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('section[id]').forEach(x=>nio.observe(x));
+  // project filter
+  document.querySelectorAll('#filter button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('#filter button').forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('.projects-grid>.project-card').forEach(c=>c.classList.toggle('hide',b.dataset.f!=='all'&&!(c.dataset.cat||'').split(' ').includes(b.dataset.f)));
+  });
+  // 3D tilt on skill cards
+  if(fine&&!rm)document.querySelectorAll('.skill-card').forEach(c=>{
+    c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(700px) rotateX('+(-y*8)+'deg) rotateY('+(x*8)+'deg) translateY(-4px)';});
+    c.addEventListener('mouseleave',()=>c.style.transform='');
+  });
+  // typed role
+  const el=document.getElementById('typed'),roles=['AI & Data Engineer','Big Data Engineer','Agentic RAG Builder','Machine Learning Engineer'];
+  if(el&&!rm){let r=0,i=0,d=false;(function tick(){const w=roles[r];i+=d?-1:1;el.textContent=w.slice(0,i);let t=d?35:70;if(!d&&i===w.length){d=true;t=1600;}else if(d&&i===0){d=false;r=(r+1)%roles.length;t=300;}setTimeout(tick,t);})();}
+})();
 </script>
 </body>
 </html>
